@@ -1,30 +1,30 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#fcf8f6"><meta name="description" content="Познакомьтесь со студией Anya Nails и попробуйте удобную запись на маникюр."><title>Anya Nails — студия маникюра</title><link rel="stylesheet" href="style.css"><script src="booking.js" defer></script></head>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#fcf8f6"><meta name="description" content="Познакомьтесь со студией Anya Nails и попробуйте удобную запись на маникюр."><title>Anya Nails — студия маникюра</title><link rel="stylesheet" href="style.css?v=price-20261205"><script src="booking.js?v=price-20261205" defer></script></head>
 <body>
 <header class="wrap top"><a class="brand" href="#" aria-label="Anya Nails, главная"><b>Anya<span>.</span></b><small>NAIL STUDIO</small></a><nav aria-label="Навигация"><a href="#master">Мастер</a><a href="#portfolio">Работы</a></nav><a class="button button-outline" href="#booking">Записаться</a></header>
 <main class="wrap">
 <section class="hero" aria-labelledby="hero-title">
- <div class="hero-copy"><p class="eyebrow"><span aria-hidden="true">✦</span> Маникюр у Ани</p><h1 id="hero-title">Красивые ногти.<br><em>Время для себя.</em></h1><p class="lede">От деликатного нюда до глубоких оттенков. Выберите услугу, день и удобное время.</p><a class="button" href="#booking">Выбрать время</a></div>
+ <div class="hero-copy"><p class="eyebrow"><span aria-hidden="true">✦</span> Студия маникюра</p><h1 id="hero-title">Красивые ногти.<br><em>Время для себя.</em></h1><p class="lede">Маникюр без покрытия, однотонный гель-лак и наращивание ногтей. Выберите услугу и удобное время.</p><a class="button" href="#booking">Выбрать время</a></div>
  <figure class="studio"><img src="studio.webp" alt="Пример светлой студии с деревянным столом и розовым креслом" width="1400" height="700" fetchpriority="high"><figcaption>Фото студии · образец</figcaption></figure>
 </section>
 <section class="master" id="master" aria-labelledby="master-title">
- <div class="monogram" aria-hidden="true">A<span>✧</span></div><div><p class="eyebrow">Ваш мастер</p><h2 id="master-title">Привет, я Аня</h2><p>Помогу подобрать форму и оттенок, с которыми будет комфортно каждый день. Если ещё не определились с дизайном, можно начать с примеров ниже.</p></div>
+ <div class="monogram" aria-hidden="true">A<span>✧</span></div><div><p class="eyebrow">Ваш мастер</p><h2 id="master-title">Привет, я Аня</h2><p>Я начинающий мастер. Делаю маникюр с однотонным покрытием, а более сложные дизайны пока осваиваю. Если у вас есть фото того, что хочется, покажите его заранее: я подскажу, смогу ли повторить дизайн или предложу вариант попроще.</p></div>
 </section>
 <section id="portfolio" class="section" aria-labelledby="work-title">
- <div class="section-head"><div><p class="eyebrow">Портфолио</p><h2 id="work-title">Идеи для маникюра</h2></div><p>Здесь пока фото-примеры, не работы мастера.</p></div>
+ <div class="section-head"><div><p class="eyebrow">Портфолио</p><h2 id="work-title">Идеи для маникюра</h2></div><p>Здесь пока примеры однотонного покрытия, а не мои работы.</p></div>
  <div class="gallery">
   <figure><img src="nude.webp" width="500" height="650" alt="Молочные ногти миндалевидной формы" loading="lazy"><figcaption><strong>Молочный нюд</strong><span>Однотонное покрытие</span></figcaption></figure>
-  <figure><img src="french.webp" width="500" height="650" alt="Ногти с тонкими белыми кончиками" loading="lazy"><figcaption><strong>Тонкий френч</strong><span>Нежный дизайн</span></figcaption></figure>
   <figure><img src="cherry.webp" width="500" height="650" alt="Короткие глянцевые ногти в вишнёвом оттенке" loading="lazy"><figcaption><strong>Спелая вишня</strong><span>Однотонное покрытие</span></figcaption></figure>
  </div>
 </section>
 <section id="booking" class="section booking" aria-labelledby="booking-title">
- <div class="section-head"><div><p class="eyebrow">Онлайн-запись</p><h2 id="booking-title">Выберите удобное время</h2></div><p class="demo">Демо · цены и расписание для примера</p></div>
+ <div class="section-head"><div><p class="eyebrow">Онлайн-запись</p><h2 id="booking-title">Выберите удобное время</h2></div><p class="demo">Пробная запись · расписание для примера</p></div>
  <div class="booking-grid">
   <form id="form" class="book-form"><fieldset><legend>Услуга</legend><div class="service-list" id="services"></div></fieldset>
+  <fieldset><legend>Дополнительно</legend><label class="extra"><input type="checkbox" id="removal"><span><strong>Снятие любого покрытия</strong><small>В том числе гель-лака и наращённых ногтей</small></span><b>+150 ₽</b></label></fieldset>
   <fieldset><legend>День</legend><div class="day-list" id="days"></div></fieldset>
   <fieldset><legend>Время <span class="time-note">по Тюмени</span></legend><div class="slot-list" id="times"></div><p class="hint" id="availability" aria-live="polite"></p></fieldset></form>
-  <aside class="summary" aria-label="Итог записи"><div id="review"><p class="eyebrow">Вы выбрали</p><h3 id="service-summary"></h3><dl><div><dt>Когда</dt><dd id="date-summary"></dd></div><div><dt>Длительность</dt><dd id="duration-summary"></dd></div><div class="total"><dt>Стоимость</dt><dd id="price-summary"></dd></div></dl><button class="button" type="submit" form="form" id="submit" disabled>Подтвердить пробную запись</button><p class="hint">Не нужно вводить телефон. Мастер не получит уведомление.</p></div>
+  <aside class="summary" aria-label="Итог записи"><div id="review"><p class="eyebrow">Вы выбрали</p><h3 id="service-summary"></h3><dl><div><dt>Когда</dt><dd id="date-summary"></dd></div><div><dt>Длительность</dt><dd id="duration-summary"></dd></div><div id="removal-summary" hidden><dt>Снятие</dt><dd>+150 ₽</dd></div><div class="total"><dt>Стоимость</dt><dd id="price-summary"></dd></div></dl><button class="button" type="submit" form="form" id="submit" disabled>Подтвердить пробную запись</button><p class="hint">Не нужно вводить телефон. Мастер не получит уведомление.</p></div>
   <div id="done" tabindex="-1" hidden><p class="eyebrow">Готово</p><h3>Пробная запись создана</h3><p id="receipt"></p><p class="hint">Это не реальный визит. Данные сохранены только в этом браузере.</p><div class="done-actions"><button type="button" class="button" id="again">Выбрать другое время</button><button type="button" class="plain" id="cancel">Отменить пробную запись</button></div></div></aside>
  </div>
 </section>

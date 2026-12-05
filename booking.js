@@ -1,10 +1,11 @@
 'use strict';
 const services=[
- {name:'Маникюр без покрытия',minutes:60,price:1200},
- {name:'Маникюр с гель-лаком',minutes:90,price:1800},
- {name:'Маникюр с френчем',minutes:120,price:2200},
- {name:'Снятие без покрытия',minutes:30,price:500}
+ {name:'Маникюр без покрытия',minutes:30,price:700},
+ {name:'Маникюр с гель-лаком',minutes:120,price:800},
+ {name:'Наращивание ногтей',minutes:180,price:900}
 ];
+const removalPrice=150, legacyMinutes=[60,90,120,30];
+const duration=m=>m<60?m+' мин.':m/60+' ч';
 const tz='Asia/Yekaterinburg',key='anya-nails-demo.v1';
 const ru=(opts={})=>new Intl.DateTimeFormat('ru-RU',{timeZone:tz,...opts}), local=ru({year:'numeric',month:'2-digit',day:'2-digit'});
 const now=()=>new Date();
@@ -21,8 +22,10 @@ const demoBusy=[[660,750],[900,960],[690,750],[780,870],[630,720],[870,960],[750
 const availableStarts=[600,660,720,780,840,900,960,1020];
 const $=id=>document.getElementById(id);
 let bookings=[];
-try{const a=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(a))bookings=a.filter(x=>x&&typeof x.id==='string'&&typeof x.day==='string'&&services[x.s]&&Number.isInteger(x.start));}catch{}
+try{const a=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(a))bookings=a.filter(x=>x&&typeof x.id==='string'&&typeof x.day==='string'&&legacyMinutes[x.s]&&Number.isInteger(x.start));}catch{}
 const state={s:1,day:null,time:null,confirmation:null};
+$('removal').checked=false;
+$('removal').addEventListener('change',summary);
 const zoneClock=new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
 function isFree(d,start,s,clock=now()){
  if(weekday(d)==='Mon')return false;
@@ -32,7 +35,7 @@ function isFree(d,start,s,clock=now()){
  const end=start+services[s].minutes;
  if(end>1140)return false;
  if(overlap(start,end,...demoBusy[d.getUTCDay()]))return false;
- return !bookings.some(b=>b.day===dateKey(d)&&overlap(start,end,b.start,b.start+services[b.s].minutes));
+ return !bookings.some(b=>b.day===dateKey(d)&&overlap(start,end,b.start,b.start+(b.minutes??legacyMinutes[b.s])));
 }
 function save(){try{localStorage.setItem(key,JSON.stringify(bookings));}catch{}}
 function label(name,id,checked,disabled,children,change,accessible){
@@ -44,7 +47,7 @@ function label(name,id,checked,disabled,children,change,accessible){
 function el(tag,txt){const e=document.createElement(tag);e.textContent=txt;return e;}
 function renderServices(){
  $('services').replaceChildren(...services.map((s,i)=>{
-  const left=document.createElement('span');left.append(el('strong',s.name),el('small',s.minutes+' мин.'));
+  const left=document.createElement('span');left.append(el('strong',s.name),el('small',duration(s.minutes)));
   const price=el('span',cost(s.price));price.className='cost';
   return label('service',i,i===state.s,false,[left,price],()=>{state.s=i;state.time=null;renderDays();renderSlots();summary();});
  }));
@@ -68,7 +71,7 @@ function renderSlots(){
 }
 function summary(){
  const s=services[state.s];
- $('service-summary').textContent=s.name;$('duration-summary').textContent=s.minutes+' мин.';$('price-summary').textContent=cost(s.price);
+ $('service-summary').textContent=s.name;$('duration-summary').textContent=duration(s.minutes);$('removal-summary').hidden=!$('removal').checked;$('price-summary').textContent=cost(s.price+($('removal').checked?removalPrice:0));
  $('date-summary').textContent=state.day?shortDate(getDate(state.day))+(state.time===null?', выберите время':', '+minutesOfDay(state.time)):'Выберите день';
  $('submit').disabled=state.time===null;
 }
@@ -78,9 +81,9 @@ $('form').addEventListener('submit',e=>{
  if(state.confirmation||state.time===null||!state.day)return;
  const d=getDate(state.day);
  if(!isFree(d,state.time,state.s)){state.time=null;renderDays();renderSlots();summary();$('availability').textContent='Это время уже недоступно. Выберите другое.';return;}
- const x={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),day:state.day,start:state.time,s:state.s};
+ const x={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),day:state.day,start:state.time,s:state.s,minutes:services[state.s].minutes,removal:$('removal').checked};
  bookings.push(x);save();state.confirmation=x.id;state.time=null;renderDays();renderSlots();summary();
- $('receipt').textContent=services[x.s].name+' · '+shortDate(d)+', '+minutesOfDay(x.start)+'.';
+ $('receipt').textContent=services[x.s].name+(x.removal?' со снятием':'')+' · '+shortDate(d)+', '+minutesOfDay(x.start)+' · '+cost(services[x.s].price+(x.removal?removalPrice:0))+'.';
  $('review').hidden=true;$('done').hidden=false;$('done').focus();
 });
 $('again').onclick=()=>{review();$('days').querySelector('input:checked')?.focus();};
